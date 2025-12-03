@@ -1,0 +1,123 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2> Tạo Mã QR Mới </h2>
+    <p class="subtitle">
+      Chọn sản phẩm, batch và số lượng để sinh QR code cho lô hàng.
+    </p>
+  </div>
+
+  <form
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+    class="qr-form"
+  >
+    <!-- Hàng 1: Product + Batch -->
+    <div class="form-row">
+      <div class="form-field">
+        <label for="productId">Sản phẩm </label>
+        <select
+          id="productId"
+          formControlName="productId"
+        >
+          <option [ngValue]="null">-- Chọn sản phẩm --</option>
+          <option
+            *ngFor="let p of products"
+            [ngValue]="p.id"
+          >
+            {{ p.name }} ({{ p.sku }})
+          </option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="batchId"> Lô </label>
+        <select
+          id="batchId"
+          formControlName="batchId"
+        >
+          <option [ngValue]="null">-- Chọn lô  --</option>
+          <option
+            *ngFor="let b of batches"
+            [ngValue]="b.id"
+          >
+            {{ b.batchCode }} ({{ b.productionDate | date:'yyyy-MM-dd' }})
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Hàng 2: Quantity -->
+    <div class="form-row">
+      <div class="form-field small">
+        <label for="quantity"> Số Lượng </label>
+        <input
+          id="quantity"
+          type="number"
+          min="1"
+          formControlName="quantity"
+        />
+      </div>
+    </div>
+
+    <!-- Thông báo lỗi -->
+    <div
+      *ngIf="error"
+      class="error-msg"
+    >
+      {{ error }}
+    </div>
+
+    <!-- Nút hành động -->
+    <div class="form-actions">
+      <button
+        type="submit"
+        [disabled]="loading || form.invalid"
+      >
+        {{ loading ? 'Đang sinh QR...' : 'Tạo' }}
+      </button>
+
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="back()"
+        [disabled]="loading"
+      >
+        Hủy
+      </button>
+    </div>
+  </form>
+
+  <!-- Kết quả sinh QR -->
+  <div
+    *ngIf="generated && generated.length"
+    class="result-panel"
+  >
+    <h3>Kết quả tạo QR</h3>
+    <p class="result-hint">
+      Đã sinh {{ generated.length }} QR code. Có thể dùng các mã này để in tem hoặc kiểm tra truy xuất.
+    </p>
+
+    <div class="result-list">
+      <div
+        *ngFor="let item of generated; let i = index"
+        class="result-item"
+      >
+        <div class="result-index">#{{ i + 1 }}</div>
+
+        <div class="result-main">
+          <div class="code-line">
+            <span class="code-label">QR Code:</span>
+            <span class="code-value">{{ item.code }}</span>
+          </div>
+
+          <div class="meta-line">
+              <span>Product ID: {{ item.productId }}</span>
+              <span>Batch ID: {{ item.batchId || '-' }}</span>
+              <span *ngIf="item.createdAt">Created: {{ item.createdAt | date:'yyyy-MM-dd HH:mm' }}       
+              </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

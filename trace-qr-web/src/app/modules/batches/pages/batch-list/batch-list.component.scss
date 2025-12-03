@@ -1,0 +1,249 @@
+/* src/app/modules/batches/pages/batch-list/batch-list.component.scss */
+
+/* Layout chung */
+.page-wrapper {
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+/* Nút primary */
+.primary-btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #00e09b;
+  background: linear-gradient(135deg, #00e09b, #00c586);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 0 10px rgba(0, 224, 155, 0.35);
+  transform: translateY(-1px);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* trạng thái */
+.status-text {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #a1a1aa;
+}
+
+.error-text {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #ff6b6b;
+}
+
+/* bảng */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #0f172a;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 14px;
+  color: #e5e7eb;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.data-table thead {
+  background: #1e293b;
+}
+
+.data-table thead th {
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #1e293b;
+}
+
+.data-table tbody tr:hover {
+  background: #1a2335;
+  transition: 0.15s ease;
+}
+
+.data-table td {
+  color: #e2e5f0;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* nút hành động */
+.btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.16s ease;
+}
+
+.btn + .btn {
+  margin-left: 6px;
+}
+
+.btn-edit {
+  border-color: #4095ff;
+  color: #d6e4ff;
+  background: rgba(64, 149, 255, 0.08);
+}
+
+.btn-edit:hover {
+  background: rgba(64, 149, 255, 0.18);
+}
+
+.btn-delete {
+  border-color: #ff5c7a;
+  color: #ffd6e0;
+  background: rgba(255, 92, 122, 0.08);
+}
+
+.btn-delete:hover {
+  background: rgba(255, 92, 122, 0.18);
+}
+
+/* text phụ & success */
+.muted-text {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #8c90a0;
+}
+
+.success-message {
+  margin-top: 12px;
+  padding: 8px 10px;
+  font-size: 14px;
+  color: #aade80;
+  background: rgba(116, 195, 70, 0.12);
+  border-left: 3px solid #7ad63f;
+  border-radius: 4px;
+}
+
+/* toolbar search */
+.list-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.search-input {
+  min-width: 260px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #2a2f3b;
+  background: #1b1f24;
+  color: #e5eaed;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:focus {
+    border-color: #00f2b2;
+    box-shadow: 0 0 0 1px rgba(0, 242, 178, 0.25);
+  }
+}
+
+.toolbar-info {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* pagination */
+.pagination-bar {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.pagination-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #374151;
+  background: #111827;
+  color: #e5e7eb;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+
+  &:hover:not(:disabled) {
+    background: #1f2937;
+  }
+
+  &.active {
+    background: #10b981;
+    border-color: #10b981;
+    color: #020617;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+@media (max-width: 640px) {
+  .list-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+
+    .toolbar-info {
+      text-align: right;
+    }
+  }
+
+  .pagination-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}

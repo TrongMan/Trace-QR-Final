@@ -1,0 +1,121 @@
+<section class="profile-page">
+  <header class="profile-header">
+    <div>
+      <h1>Thông tin tài khoản</h1>
+      <p class="subtitle">
+        Xem thông tin cơ bản và đổi mật khẩu đăng nhập hệ thống Trace-QR.
+      </p>
+    </div>
+  </header>
+
+  <div class="profile-layout">
+    <!-- Card thông tin -->
+    <section class="profile-card">
+      <h2>Thông tin cá nhân</h2>
+
+      <div class="info-row">
+        <span class="label">Họ tên</span>
+        <span class="value">
+          {{ me?.fullName || 'Chưa cập nhật' }}
+        </span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">Email</span>
+        <span class="value">
+          {{ me?.email }}
+        </span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">Vai trò</span>
+        <span class="value role-pill">
+          {{ me?.role || 'user' }}
+        </span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">Ngày tạo</span>
+        <span class="value">
+          {{ me?.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+        </span>
+      </div>
+    </section>
+
+    <!-- Card đổi mật khẩu -->
+    <section class="password-card">
+      <h2>Đổi mật khẩu</h2>
+
+      <form [formGroup]="f" (ngSubmit)="submit()">
+        <div class="form-group">
+          <label for="currentPassword">Mật khẩu hiện tại</label>
+          <input
+            id="currentPassword"
+            type="password"
+            formControlName="currentPassword"
+            placeholder="Nhập mật khẩu hiện tại"
+          />
+          <small class="error"
+            *ngIf="
+              f.get('currentPassword')?.touched &&
+              f.get('currentPassword')?.invalid
+            "
+          >
+            Vui lòng nhập mật khẩu hiện tại.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="newPassword">Mật khẩu mới</label>
+          <input
+            id="newPassword"
+            type="password"
+            formControlName="newPassword"
+            placeholder="Ít nhất 6 ký tự"
+          />
+          <small class="error"
+            *ngIf="
+              f.get('newPassword')?.touched &&
+              f.get('newPassword')?.errors?.['required']
+            "
+          >
+            Vui lòng nhập mật khẩu mới.
+          </small>
+          <small class="error"
+            *ngIf="
+              f.get('newPassword')?.touched &&
+              f.get('newPassword')?.errors?.['minlength']
+            "
+          >
+            Mật khẩu mới phải có ít nhất 6 ký tự.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Xác nhận mật khẩu mới</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            formControlName="confirmPassword"
+            placeholder="Nhập lại mật khẩu mới"
+          />
+        </div>
+
+        <div class="form-messages">
+          <span class="error" *ngIf="errorMessage">{{ errorMessage }}</span>
+          <span class="success" *ngIf="successMessage">
+            {{ successMessage }}
+          </span>
+        </div>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="submitting"
+        >
+          {{ submitting ? 'Đang đổi mật khẩu...' : 'Lưu thay đổi' }}
+        </button>
+      </form>
+    </section>
+  </div>
+</section>

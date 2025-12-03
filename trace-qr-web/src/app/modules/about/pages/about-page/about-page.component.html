@@ -1,0 +1,382 @@
+<!-- SPLASH / INTRO -->
+<div class="intro-screen" *ngIf="showIntro">
+  <div class="intro-logo">
+    <!-- Ngài có thể thay bằng logo hệ thống -->
+    <div class="qr-box">
+      <div class="qr-corner tl"></div>
+      <div class="qr-corner tr"></div>
+      <div class="qr-corner bl"></div>
+      <div class="qr-corner br"></div>
+    </div>
+    <p class="intro-text">Trace-QR Code</p>
+    <p class="intro-text">Nơi Nguồn Xanh Tới Với Mọi Người </p>
+  </div>
+</div>
+
+
+
+<div class="about-wrapper">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">HỆ THỐNG TRUY XUẤT NGUỒN GỐC NÔNG SẢN BẰNG QR CODE</p>
+      <h1>Quét một lần, thấy trọn hành trình nông sản</h1>
+
+      <p class="subtitle">
+        Trace-QR giúp bạn biết chính xác sản phẩm mình đang mua đến từ đâu,
+        đã đi qua những bước nào trước khi đến tay người dùng.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/trace" class="btn primary">
+          Quét / tra cứu mã QR
+        </a>
+        <a routerLink="/auth/login" class="btn ghost">
+          Đăng nhập nào
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-number">12+</div>
+          <div class="hero-stat-label">đơn vị đang thử nghiệm</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">3.200+</div>
+          <div class="hero-stat-label">lô hàng đã truy xuất</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">98%</div>
+          <div class="hero-stat-label">phản hồi tích cực</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO SIDE: card mục tiêu chính -->
+    <div class="hero-side">
+      <div class="hero-card">
+        <div class="stat">
+          <span class="stat-label">Mục tiêu chính</span>
+          <p class="stat-text">
+            Mỗi nông sản đều có “hồ sơ điện tử” rõ ràng: từ nông trại → thu hoạch → đóng gói → phân phối.
+          </p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="hero-realtime">
+          <div class="realtime-header-pill">
+            <span class="pill-dot"></span>
+            <span>Truy xuất thời gian thực</span>
+          </div>
+
+          <div class="realtime-track">
+            <div class="realtime-line"></div>
+            <button type="button" class="realtime-dot stage-1" title="Nông trại"></button>
+            <button type="button" class="realtime-dot stage-2" title="Đóng gói"></button>
+            <button type="button" class="realtime-dot stage-3" title="Phân phối"></button>
+          </div>
+
+          <div class="realtime-labels">
+            <span class="stage-label stage-1">Nông trại</span>
+            <span class="stage-label stage-2">Đóng gói</span>
+            <span class="stage-label stage-3">Phân phối</span>
+          </div>
+
+          <p class="realtime-note">
+            Mỗi lần quét QR là một hành trình từ nông trại đến tay người dùng được hiển thị đầy đủ, minh bạch.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: MỤC TIÊU HỆ THỐNG -->
+  <section class="section section-purpose">
+    <h2 class="section-title">
+      <span class="section-index">01</span>
+      <span class="section-title-text">Mục tiêu của Trace-QR</span>
+    </h2>
+
+    <div class="section-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">
+            <span class="icon-stack"></span>
+          </div>
+          <div>
+            <h3>Quản lý tập trung</h3>
+            <p class="card-subtitle">Tất cả sản phẩm, lô hàng, quy trình ở một nơi.</p>
+          </div>
+        </div>
+        <p>
+          Doanh nghiệp dễ dàng kiểm soát dữ liệu sản phẩm, lô hàng
+          và các bước xử lý mà không cần giấy tờ rời rạc.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">
+            <span class="icon-curve"></span>
+          </div>
+          <div>
+            <h3>Truy xuất rõ ràng</h3>
+            <p class="card-subtitle">Một mã QR, toàn bộ hành trình nông sản.</p>
+          </div>
+        </div>
+        <p>
+          Người dùng chỉ cần quét mã để xem được toàn bộ lịch sử di chuyển
+          và xử lý của lô hàng theo thời gian.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">
+            <span class="icon-shield"></span>
+          </div>
+          <div>
+            <h3>Tăng niềm tin</h3>
+            <p class="card-subtitle">Sản phẩm minh bạch dễ được lựa chọn hơn.</p>
+          </div>
+        </div>
+        <p>
+          Khi thông tin được công khai rõ ràng, người tiêu dùng yên tâm hơn
+          và sẵn sàng ủng hộ nông sản làm thật.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ĐỐI TƯỢNG SỬ DỤNG -->
+  <section class="section section-audience">
+    <h2 class="section-title">
+      <span class="section-index">02</span>
+      <span class="section-title-text">Ai đang sử dụng Trace-QR?</span>
+    </h2>
+
+    <div class="audience-grid">
+      <div class="audience-card admin">
+        <div class="audience-icon">🧑‍💼</div>
+        <h3>Quản trị viên</h3>
+        <p>Thiết lập sản phẩm, lô hàng và quy trình xử lý.</p>
+      </div>
+      <div class="audience-card farm">
+        <div class="audience-icon">🌱</div>
+        <h3>Nông trại</h3>
+        <p>Ghi nhận quá trình sản xuất, chăm sóc, thu hoạch.</p>
+      </div>
+      <div class="audience-card retail">
+        <div class="audience-icon">🛒</div>
+        <h3>Nhà bán lẻ</h3>
+        <p>Phân phối nông sản có kèm mã QR minh bạch.</p>
+      </div>
+      <div class="audience-card consumer">
+        <div class="audience-icon">👀</div>
+        <h3>Người tiêu dùng</h3>
+        <p>Quét mã, kiểm tra nguồn gốc trước khi quyết định mua.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TIMELINE NGƯỜI DÙNG -->
+  <section class="section section-timeline">
+    <h2 class="section-title">
+      <span class="section-index">03</span>
+      <span class="section-title-text">
+        Cách truy xuất nguồn gốc dành cho người tiêu dùng
+      </span>
+    </h2>
+
+    <div class="timeline">
+      <div class="timeline-arrow"></div>
+
+      <div class="step">
+        <div class="bullet">1</div>
+        <div class="content">
+          <h3>Tìm mã QR trên sản phẩm</h3>
+          <p>
+            Quan sát bao bì hoặc tem nhãn, tìm <strong>mã QR Trace-QR</strong> được in kèm.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="bullet">2</div>
+        <div class="content">
+          <h3>Quét mã bằng điện thoại</h3>
+          <p>
+            Dùng <strong>camera</strong> hoặc ứng dụng quét mã QR (Zalo, app chuyên dụng...)
+            để quét mã trên sản phẩm.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="bullet">3</div>
+        <div class="content">
+          <h3>Truy cập trang tra cứu</h3>
+          <p>
+            Điện thoại chuyển tới <strong>trang Trace-QR</strong> tương ứng
+            hoặc hiển thị mã để bạn nhập tại giao diện tra cứu.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="bullet">4</div>
+        <div class="content">
+          <h3>Xem hành trình lô hàng</h3>
+          <p>
+            Hệ thống hiển thị thông tin sản phẩm, nông trại, lô hàng, ngày thu hoạch,
+            đóng gói và các bước xử lý.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="bullet">5</div>
+        <div class="content">
+          <h3>Đánh giá &amp; ra quyết định</h3>
+          <p>
+            Nếu mọi thông tin rõ ràng, minh bạch, bạn có thể yên tâm lựa chọn.
+            Ngược lại, đây là tín hiệu để cân nhắc lại.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: LỢI ÍCH + TESTIMONIALS -->
+  <!-- SECTION 4: LỢI ÍCH + COMMENT TRONG CARD CHÍNH -->
+<section class="section section-highlights">
+  <h2 class="section-title">
+    <span class="section-index">04</span>
+    <span class="section-title-text">Trace-QR mang lại điều gì cho bạn?</span>
+  </h2>
+
+  <div class="highlight-grid">
+    <!-- CARD CHÍNH -->
+    <div class="highlight-card main">
+      <div class="highlight-header">
+        <div class="highlight-badge">Người dùng</div>
+        <span class="highlight-tagline">Chỉ cần một lần quét</span>
+      </div>
+
+      <div class="highlight-main-row">
+        <div class="highlight-text">
+          <h3>Biết rõ mình đang mua gì</h3>
+          <p>
+            Mã QR trên sản phẩm mở ra “chân dung” thật của nông sản – trực quan, dễ hiểu.
+          </p>
+
+          <div class="mini-badges">
+            <span>Minh bạch</span>
+            <span>Thời gian thực</span>
+            <span>Lịch sử đầy đủ</span>
+          </div>
+
+          <!-- DẢI COMMENT NẰM TRONG CARD CHÍNH -->
+          <div class="quote-strip">
+            <div class="quote-label">Người dùng nói gì</div>
+            <div class="quote-list">
+              <div class="quote-pill">
+                <span class="quote-avatar">TM</span>
+                <span class="quote-text">“Quét cái là thấy rõ nguồn gốc.”</span>
+              </div>
+              <div class="quote-pill">
+                <span class="quote-avatar">MRS</span>
+                <span class="quote-text">“Đọc lịch sử lô hàng xong mới dám mua.”</span>
+              </div>
+              <div class="quote-pill">
+                <span class="quote-avatar">MR</span>
+                <span class="quote-text">“Rất hợp cho nông sản làm thật.”</span>
+              </div>
+              <div class="quote-pill">
+                <span class="quote-avatar">MD</span>
+                <span class="quote-text">“Đồ giả giờ nhiều quá, có web này tiện ghê”</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="highlight-illustration" title="Minh họa quét QR">
+          <div class="qr-core"></div>
+          <div class="qr-corner tl"></div>
+          <div class="qr-corner tr"></div>
+          <div class="qr-corner bl"></div>
+          <div class="qr-pulse"></div>
+          <div class="qr-scan-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 CARD NHỎ BÊN PHẢI -->
+    <div class="highlight-card accent-blue">
+      <div class="highlight-icon ring"></div>
+      <h4>Minh bạch ngay lập tức</h4>
+      <p>
+        Không cần hỏi thêm ai, toàn bộ thông tin về lô hàng đều có sẵn trong một lần quét mã.
+      </p>
+    </div>
+
+    <div class="highlight-card accent-red">
+      <div class="highlight-icon shield"></div>
+      <h4>Giảm rủi ro mua nhầm</h4>
+      <p>
+        Mã QR không hợp lệ hoặc thiếu dữ liệu là một dấu hiệu cảnh báo để bạn cân nhắc lại.
+      </p>
+    </div>
+
+    <div class="highlight-card accent-green">
+      <div class="highlight-icon heart"></div>
+      <h4>Ủng hộ nông sản làm thật</h4>
+      <p>
+        Sản phẩm dám công khai hành trình sẽ được người dùng tin tưởng và lựa chọn nhiều hơn.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+  <!-- FOOTER NOTE – GIỐNG CARD MỤC TIÊU CHÍNH -->
+  <section class="section footer-note">
+    <div class="footer-card hero-card">
+      <div class="stat">
+        <span class="stat-label">Chúng Tôi Cam Kết</span>
+        <p class="stat-text">
+          Trace-QR được xây dựng để giúp người tiêu dùng hiểu rõ hơn về những gì mình đang sử dụng,
+          đồng thời giúp nông sản minh bạch có thêm niềm tin từ thị trường.
+        </p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="hero-realtime">
+        <div class="realtime-header-pill">
+          <span class="pill-dot"></span>
+          <span>Hành trình minh bạch</span>
+        </div>
+
+        <div class="realtime-track">
+          <div class="realtime-line"></div>
+          <button type="button" class="realtime-dot stage-1" title="Nông trại"></button>
+          <button type="button" class="realtime-dot stage-2" title="Đóng gói"></button>
+          <button type="button" class="realtime-dot stage-3" title="Người dùng"></button>
+        </div>
+
+        <div class="realtime-labels">
+          <span class="stage-label stage-1">Nông trại</span>
+          <span class="stage-label stage-2">Đóng gói</span>
+          <span class="stage-label stage-3">Người dùng</span>
+        </div>
+
+        <p class="realtime-note">
+          Từ những hạt giống được gieo trồng đến lúc sản phẩm lên kệ và đến với người tiêu dùng
+          , mọi bước đều có thể được theo dõi và kiểm chứng chặt chẽ.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>

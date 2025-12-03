@@ -1,0 +1,62 @@
+<div class="login-wrapper">
+  <div class="login-box">
+    <h2>Đăng ký tài khoản</h2>
+
+    <form [formGroup]="f" (ngSubmit)="submit()">
+      
+      <!-- FULL NAME -->
+      <div class="form-group">
+        <label>Họ và tên</label>
+        <input
+          type="text"
+          formControlName="fullName"
+          placeholder="VD: Nguyễn Văn A"
+        />
+      </div>
+
+      <!-- EMAIL -->
+      <div class="form-group">
+        <label>Email</label>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Nhập email ở đây"
+        />
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group">
+        <label>Mật khẩu</label>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="Nhập mật khẩu ở đây"
+        />
+      </div>
+
+      <!-- CONFIRM PASSWORD -->
+      <div class="form-group">
+        <label>Xác nhận mật khẩu</label>
+        <input
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Nhập lại mật khẩu"
+        />
+      </div>
+
+      <!-- SUBMIT -->
+      <button type="submit" [disabled]="loading || f.invalid">
+        {{ loading ? 'Đang đăng ký...' : 'Đăng ký' }}
+      </button>
+    </form>
+
+    <!-- ERROR -->
+    <div class="error-msg" *ngIf="err">{{ err }}</div>
+
+    <!-- LINK LOGIN -->
+    <p class="hint">
+      Đã có tài khoản?
+      <a routerLink="/auth/login">Đăng nhập ngay</a>
+    </p>
+  </div>
+</div>

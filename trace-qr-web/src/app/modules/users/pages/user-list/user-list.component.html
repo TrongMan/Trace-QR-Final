@@ -1,0 +1,104 @@
+<section class="user-page">
+  <header class="user-header">
+    <div>
+      <h1>Quản lý người dùng</h1>
+      
+      <div class="header-actions">
+    <button class="btn profile-btn" (click)="gotoMyProfile()">
+      Profile của tôi
+    </button>
+  </div>
+      <p class="subtitle">
+        Danh sách tài khoản có quyền truy cập hệ thống Trace-QR.
+      </p>
+    </div>
+  </header>
+
+  <section class="user-table-card">
+    <!-- loading -->
+    <div class="user-table-state" *ngIf="loading">
+      Đang tải danh sách người dùng...
+    </div>
+
+    <!-- error -->
+    <div class="user-table-state error" *ngIf="!loading && error">
+      {{ error }}
+    </div>
+
+    <!-- empty -->
+    <div
+      class="user-table-state"
+      *ngIf="!loading && !error && !users.length"
+    >
+      Chưa có người dùng nào trong hệ thống.
+    </div>
+
+    <!-- table -->
+    <table
+      class="user-table"
+      *ngIf="!loading && !error && users.length"
+    >
+      <thead>
+        <tr>
+          <th class="col-id">ID</th>
+          <th>Họ tên</th>
+          <th>Email</th>
+          <th>Vai trò</th>
+          <th>Trạng thái</th>
+          <th>Ngày tạo</th>
+          <th class="col-actions">Thao tác</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let u of users">
+          <td class="col-id">#{{ u.id }}</td>
+          <td>{{ u.fullName || 'Chưa cập nhật' }}</td>
+          <td>{{ u.email }}</td>
+
+          <!-- role -->
+          <td>
+            <select
+  [(ngModel)]="u.role"
+  (ngModelChange)="changeRole(u, $event)"  
+>
+  <option value="admin">Admin</option>
+  <option value="staff">Staff</option>
+  <option value="user">User</option>
+</select>
+
+          </td>
+
+          <!-- status -->
+          <td>
+            <button
+              type="button"
+              class="pill pill-status"
+              [class.inactive]="!u.isActive"
+              (click)="toggleActive(u)"
+            >
+              {{ u.isActive ? 'Đang hoạt động' : 'Đã khóa' }}
+            </button>
+          </td>
+
+          <td>
+            {{ u.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+          </td>
+
+          <td class="col-actions">
+  <button
+    type="button"
+    class="btn delete"
+    (click)="deleteUser(u)"
+  >
+    Xóa
+  </button>
+
+  <!-- nút chỉ xuất hiện với chính tài khoản đang đăng nhập -->
+  
+
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</section>

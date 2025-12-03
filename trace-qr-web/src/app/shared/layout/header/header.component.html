@@ -1,0 +1,74 @@
+<header class="app-header">
+  <div class="app-header-inner">
+    <!-- BRAND -->
+    <div class="brand">
+      <a routerLink="/dashboard" class="brand-link">
+        <span class="logo-dot"></span>
+        <span class="brand-name">Trace-QR</span>
+      </a>
+    </div>
+
+    <!-- NAV -->
+    <nav class="app-nav">
+      <!-- Link truy xuất (public) -->
+      <a
+        routerLink="/trace"
+        routerLinkActive="active"
+        class="nav-link"
+      >
+        Truy xuất
+      </a>
+
+      <!-- ĐÃ ĐĂNG NHẬP -->
+      <ng-container *ngIf="isLoggedIn; else guestNav">
+        <ng-container *ngIf="me$ | async as me">
+          <div class="user-box" (click)="toggleMenu()">
+            <div class="avatar-circle">
+              {{ getAvatarLetter(me) }}
+            </div>
+            <div class="user-info">
+              <span class="user-name">
+                {{ me.fullName || me.email }}
+              </span>
+              <span class="user-role">
+                {{ me.role === 'admin' ? 'Administrator' : 'User' }}
+              </span>
+            </div>
+            <i class="ri-arrow-down-s-line chevron"></i>
+          </div>
+
+          <!-- DROPDOWN MENU -->
+          <div
+            class="user-menu"
+            *ngIf="menuOpen"
+            (click)="$event.stopPropagation()"
+          >
+            <button
+              type="button"
+              class="menu-item"
+              (click)="gotoProfile()"
+            >
+              Profile
+            </button>
+
+            <button
+              type="button"
+              class="menu-item danger"
+              (click)="logout()"
+            >
+              Đăng xuất
+            </button>
+          </div>
+        </ng-container>
+      </ng-container>
+
+      <!-- CHƯA ĐĂNG NHẬP -->
+      <ng-template #guestNav>
+        <a routerLink="/auth/login" class="login-link">
+          Đăng nhập
+        </a>
+      </ng-template>
+    </nav>
+  </div>
+</header>
+

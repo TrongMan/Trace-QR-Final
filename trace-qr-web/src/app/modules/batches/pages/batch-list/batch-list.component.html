@@ -1,0 +1,144 @@
+<!-- src/app/modules/batches/pages/batch-list/batch-list.component.html -->
+<div class="page-wrapper">
+  <!-- Header -->
+  <div class="page-header">
+    <h2 class="page-title">Quản lý lô hàng</h2>
+
+    <button type="button" class="primary-btn" (click)="gotoCreate()">
+      + Lô hàng mới
+    </button>
+  </div>
+
+  <!-- Thanh search  -->
+  <div class="list-toolbar">
+    <input
+      class="search-input"
+      type="text"
+      [value]="search"
+      (input)="onSearch($event.target.value)"
+      placeholder="Tìm theo mã lô hoặc tên sản phẩm"
+    />
+
+    <span
+      class="toolbar-info"
+      *ngIf="!loading && !error"
+    >
+      Tổng {{ filtered.length || batches.length }} lô hàng
+    </span>
+  </div>
+
+  <!-- Trạng thái -->
+  <p *ngIf="loading" class="status-text">
+    Đang tải danh sách lô...
+  </p>
+
+  <p *ngIf="error && !loading" class="error-text">
+    {{ error }}
+  </p>
+
+  <!-- Bảng dữ liệu -->
+  <table
+    class="data-table"
+    *ngIf="!loading && !error && paged.length"
+  >
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Batch Code</th>
+        <th>Product</th>
+        <th>Production Date</th>
+        <th>Expiry Date</th>
+        <th style="width: 130px">Thao tác</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let b of paged; trackBy: trackById">
+        <td>{{ b.id }}</td>
+        <td>{{ b.batchCode }}</td>
+        <td>
+          {{ b.product?.name || '—' }}
+          <span *ngIf="b.product?.sku">({{ b.product?.sku }})</span>
+        </td>
+        <td>{{ b.productionDate | date: 'yyyy-MM-dd' }}</td>
+        <td>{{ b.expiryDate | date: 'yyyy-MM-dd' }}</td>
+        <td class="actions-cell">
+          <button
+            type="button"
+            class="btn btn-edit"
+            (click)="goEdit(b)">
+             Điều chỉnh
+          </button>
+
+        <button
+           type="button"
+        class="btn btn-delete"
+        (click)="remove(b)"
+  >
+    Xóa
+  </button>
+</td>
+
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Không có dữ liệu sau filter -->
+  <p
+    *ngIf="!loading && !error && !paged.length"
+    class="muted-text"
+  >
+    {{
+      (filtered.length === 0 && (search || '').trim())
+        ? 'Không có lô hàng nào phù hợp với từ khoá tìm kiếm.'
+        : 'Chưa có lô hàng nào.'
+    }}
+  </p>
+
+  <!-- Pagination -->
+  <div
+    class="pagination-bar"
+    *ngIf="!loading && !error && totalPages > 1"
+  >
+    <div class="pagination-left">
+      Trang {{ page }} / {{ totalPages }}
+      · Đang hiển thị
+      {{ paged.length }} / {{ filtered.length || batches.length }} lô hàng
+    </div>
+
+    <div class="pagination-right">
+      <button
+        class="page-btn"
+        type="button"
+        (click)="goToPage(page - 1)"
+        [disabled]="page === 1"
+      >
+        ‹
+      </button>
+
+      <button
+        class="page-btn"
+        type="button"
+        *ngFor="let p of pages"
+        (click)="goToPage(p)"
+        [class.active]="p === page"
+      >
+        {{ p }}
+      </button>
+
+      <button
+        class="page-btn"
+        type="button"
+        (click)="goToPage(page + 1)"
+        [disabled]="page === totalPages"
+      >
+        ›
+      </button>
+    </div>
+  </div>
+
+  <!-- Thông báo thành công -->
+  <p *ngIf="success" class="success-message">
+    {{ success }}
+  </p>
+</div>

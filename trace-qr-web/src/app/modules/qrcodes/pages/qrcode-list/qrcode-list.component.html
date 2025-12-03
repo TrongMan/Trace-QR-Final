@@ -1,0 +1,131 @@
+<!-- src/app/modules/qrcodes/pages/qrcode-list/qrcode-list.component.html -->
+<div class="page-wrapper">
+  <div class="page-header">
+    <h2 class="page-title">Quản lý mã QR</h2>
+
+    <button class="primary-btn" type="button" (click)="gotoGenerate()">
+      + Mã QR mới
+    </button>
+  </div>
+
+  <!-- Thanh search -->
+  <div class="list-toolbar">
+    <input
+      class="search-input"
+      type="text"
+      [value]="search"
+      (input)="onSearch($event.target.value)"
+      placeholder="Tìm theo mã QR hoặc mã lô (batch)"
+    />
+
+    <span
+      class="toolbar-info"
+      *ngIf="!loading && !error"
+    >
+      Tổng {{ filtered.length || items.length }} mã QR
+    </span>
+  </div>
+
+  <!-- Trạng thái -->
+  <p *ngIf="loading" class="status-text">
+    Đang tải danh sách QR...
+  </p>
+
+  <p *ngIf="error && !loading" class="error-text">
+    {{ error }}
+  </p>
+
+  <!-- Bảng dữ liệu -->
+  <table
+  *ngIf="!loading && !error && paged.length"
+  class="data-table"
+>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>QR Code</th>
+      <th>Mã lô </th>
+      <th>Ngày tạo</th>
+      <th style="width: 120px">Thao tác</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let q of paged; trackBy: trackById">
+      <td>{{ q.id }}</td>
+      <td>{{ q.code }}</td>
+      <td>{{ q.batchId ?? '-' }}</td>
+      <td>{{ q.createdAt | date: 'yyyy-MM-dd HH:mm' }}</td>
+      <td class="actions-cell">
+        <button
+          type="button"
+          class="btn btn-open"
+          (click)="openTrace(q)"
+        >
+          Truy xuất
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+  <!-- Không có dữ liệu / không khớp search -->
+  <p
+    *ngIf="!loading && !error && !paged.length"
+    class="muted-text"
+  >
+    {{
+      (filtered.length === 0 && (search || '').trim())
+        ? 'Không có mã QR nào phù hợp với từ khoá tìm kiếm.'
+        : 'Chưa có mã QR nào.'
+    }}
+  </p>
+
+  <!-- Pagination -->
+  <div
+    class="pagination-bar"
+    *ngIf="!loading && !error && totalPages > 1"
+  >
+    <div class="pagination-left">
+      Trang {{ page }} / {{ totalPages }}
+      · Đang hiển thị
+      {{ paged.length }} / {{ filtered.length || items.length }} mã QR
+    </div>
+
+    <div class="pagination-right">
+      <button
+        class="page-btn"
+        type="button"
+        (click)="goToPage(page - 1)"
+        [disabled]="page === 1"
+      >
+        ‹
+      </button>
+
+      <button
+        class="page-btn"
+        type="button"
+        *ngFor="let p of pages"
+        (click)="goToPage(p)"
+        [class.active]="p === page"
+      >
+        {{ p }}
+      </button>
+
+      <button
+        class="page-btn"
+        type="button"
+        (click)="goToPage(page + 1)"
+        [disabled]="page === totalPages"
+      >
+        ›
+      </button>
+    </div>
+
+    <p *ngIf="success" class="success-message">
+  {{ success }}
+</p>
+
+  </div>
+</div>

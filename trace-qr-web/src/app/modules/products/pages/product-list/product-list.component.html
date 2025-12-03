@@ -1,0 +1,138 @@
+<!-- src/app/modules/products/pages/product-list/product-list.component.html -->
+<div class="page-wrapper">
+  <div class="page-header">
+    <h2 class="page-title">Quản lý sản phẩm</h2>
+
+    <button class="primary-btn" (click)="gotoCreate()">
+      + Sản phẩm mới
+    </button>
+  </div>
+
+  <!-- Thanh search -->
+  <div class="list-toolbar">
+    <input
+      class="search-input"
+      type="text"
+      [value]="search"
+      (input)="onSearch($event.target.value)"
+      placeholder="Tìm theo tên sản phẩm hoặc SKU"
+    />
+
+    <span
+      class="toolbar-info"
+      *ngIf="!loading && !error"
+    >
+      Tổng {{ filtered.length || products.length }} sản phẩm
+    </span>
+  </div>
+
+  <!-- Trạng thái -->
+  <p *ngIf="loading" class="status-text">
+    Đang tải danh sách sản phẩm...
+  </p>
+
+  <p *ngIf="error && !loading" class="error-text">
+    {{ error }}
+  </p>
+
+  <!-- Bảng dữ liệu -->
+ 
+<table
+  *ngIf="!loading && !error && paged.length"
+  class="data-table"
+>
+  <thead>
+    <tr>
+      <th style="width: 70px">Ảnh</th>
+      <th>ID</th>
+      <th>Code</th>
+      <th>Name</th>
+      <th style="width: 130px">Thao tác</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let p of paged">
+      <td class="img-cell">
+        <img
+          *ngIf="p.imageUrl"
+          [src]="p.imageUrl"
+          alt="Ảnh"
+          class="thumb"
+        />
+
+        <span *ngIf="!p.imageUrl" class="no-img">
+          –
+        </span>
+      </td>
+
+      <td>{{ p.id }}</td>
+      <td>{{ p.sku }}</td>
+      <td>{{ p.name }}</td>
+
+      <td class="actions-cell">
+        <button class="btn btn-edit" (click)="gotoEdit(p)">Điều chỉnh</button>
+        <button class="btn btn-delete" (click)="remove(p)">Xóa</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+  <!-- Không có dữ liệu sau khi filter -->
+  <p
+    *ngIf="!loading && !error && !paged.length"
+    class="muted-text"
+  >
+    {{ (filtered.length === 0 && (search || '').trim())
+      ? 'Không có sản phẩm nào phù hợp với từ khoá tìm kiếm.'
+      : 'Chưa có sản phẩm.' }}
+  </p>
+
+  <!-- Pagination -->
+  <div
+    class="pagination-bar"
+    *ngIf="!loading && !error && totalPages > 1"
+  >
+    <div class="pagination-left">
+      Trang {{ page }} / {{ totalPages }}
+      · Đang hiển thị
+      {{ paged.length }} / {{ filtered.length || products.length }} sản phẩm
+    </div>
+
+    <div class="pagination-right">
+      <button
+        class="page-btn"
+        type="button"
+        (click)="goToPage(page - 1)"
+        [disabled]="page === 1"
+      >
+        ‹
+      </button>
+
+      <button
+        class="page-btn"
+        type="button"
+        *ngFor="let p of pages"
+        (click)="goToPage(p)"
+        [class.active]="p === page"
+      >
+        {{ p }}
+      </button>
+
+      <button
+        class="page-btn"
+        type="button"
+        (click)="goToPage(page + 1)"
+        [disabled]="page === totalPages"
+      >
+        ›
+      </button>
+    </div>
+  </div>
+
+  <!-- Thông báo thành công -->
+  <p *ngIf="success" class="success-message">
+    {{ success }}
+  </p>
+</div>

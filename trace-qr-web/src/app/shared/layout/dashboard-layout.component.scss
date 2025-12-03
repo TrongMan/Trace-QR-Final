@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Khung chứa sidebar + content, dưới header */
+.dashboard-shell {
+  display: flex;
+  height: calc(100vh - 56px); 
+  background: #020817;
+}
+
+/* Cột sidebar bên trái – đồng bộ sidebar width */
+.dashboard-sidebar-wrapper {
+  width: 240px; 
+  border-right: 1px solid #1f2937;
+  background: #020617;
+  flex-shrink: 0;
+}
+
+/* Vùng nội dung bên phải – scroll */
+.dashboard-main {
+  flex: 1;
+  padding: 32px 48px;
+  color: #e5e7eb;
+  overflow-y: auto;
+  background: #020817;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Block tiêu đề dashboard */
+.dashboard-welcome {
+  margin-bottom: 4px;
+}
+
+.dashboard-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+
+.dashboard-subtitle {
+  font-size: 15px;
+  color: #94a3b8;
+}

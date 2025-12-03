@@ -1,0 +1,57 @@
+<h2 *ngIf="!isEdit">Tạo lô hàng mới</h2>
+<h2 *ngIf="isEdit">Điều chỉnh lô hàng #{{ id }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <!-- Hàng 1: Batch code + Product -->
+  <div class="form-grid">
+    <!-- Batch Code -->
+    <label>
+      <span>Mã lô (Batch code)</span>
+      <input
+        type="text"
+        formControlName="batchCode"
+        placeholder="VD: LAL-998"
+      />
+    </label>
+
+    <!-- Product -->
+    <label>
+      <span>Sản phẩm</span>
+      <select formControlName="productId">
+        <option [ngValue]="null">-- Chọn sản phẩm --</option>
+        <option *ngFor="let p of products" [ngValue]="p.id">
+          {{ p.name }} ({{ p.sku }})
+        </option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Hàng 2: Ngày sản xuất + Hạn sử dụng -->
+  <div class="form-grid">
+    <label>
+      <span>Ngày sản xuất</span>
+      <input type="date" formControlName="productionDate" />
+    </label>
+
+    <label>
+      <span>Hạn sử dụng</span>
+      <input type="date" formControlName="expiryDate" />
+    </label>
+  </div>
+
+ 
+
+  <!-- Error -->
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <!-- Buttons -->
+  <div class="actions">
+    <button type="submit" [disabled]="loading">
+      {{ isEdit ? 'Lưu thay đổi' : 'Tạo lô hàng' }}
+    </button>
+
+    <button type="button" class="btn-cancel" (click)="cancel()">
+      Hủy
+    </button>
+  </div>
+</form>

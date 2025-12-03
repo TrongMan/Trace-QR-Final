@@ -1,0 +1,68 @@
+<div class="login-wrapper">
+  <div class="login-box">
+    <h2>Chào mừng đến với ứng dụng Trace-QRCode</h2>
+
+    <form [formGroup]="f" (ngSubmit)="submit()">
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Nhập email ở đây "
+        />
+
+        <small
+          class="error-msg"
+          *ngIf="f.get('email')?.touched && f.get('email')?.invalid"
+        >
+          {{
+            f.get('email')?.errors?.['required']
+              ? 'Vui lòng nhập email'
+              : 'Email không hợp lệ'
+          }}
+        </small>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Mật khẩu</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Nhập mật khẩu ở đây"
+        />
+
+        <small
+          class="error-msg"
+          *ngIf="f.get('password')?.touched && f.get('password')?.invalid"
+        >
+          {{
+            f.get('password')?.errors?.['required']
+              ? 'Vui lòng nhập mật khẩu'
+              : 'Mật khẩu không hợp lệ'
+          }}
+        </small>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" [disabled]="f.invalid || loading">
+        {{ loading ? 'Đang đăng nhập...' : 'Đăng nhập' }}
+      </button>
+
+      <!-- Lỗi chung từ server -->
+      <div class="error-msg" *ngIf="err">
+        {{ err }}
+      </div>
+    </form>
+
+    <p class="hint">
+      Bạn chưa có tài khoản?
+      <a routerLink="/auth/register">Đăng ký ngay nhé </a>
+    </p>
+
+    
+  </div>
+</div>
