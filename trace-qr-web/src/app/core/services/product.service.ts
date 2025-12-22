@@ -11,6 +11,12 @@ export interface Product {
   name: string;
   description?: string;
   imageUrl?: string | null;
+
+  // --- [ALABAS UPDATE] BỔ SUNG CÁC TRƯỜNG MỚI VÀO INTERFACE ---
+  certification?: string | null;
+  usage?: string | null;
+  ingredients?: string | null;
+  // ------------------------------------------------------------
 }
 
 @Injectable({ providedIn: 'root' })
@@ -25,10 +31,10 @@ export class ProductService {
       if (v !== undefined && v !== null) p = p.set(k, String(v));
     });
 
-    return this.http.get<any>(this.base, { params: p }).pipe (
-      map (res => {
+    return this.http.get<any>(this.base, { params: p }).pipe(
+      map((res) => {
         if (Array.isArray(res)) {
-          return res ;
+          return res;
         }
         if (Array.isArray(res?.items)) {
           return res.items;
@@ -43,18 +49,17 @@ export class ProductService {
   }
 
   listRaw(params: any = {}): Observable<any> {
-  let p = new HttpParams();
-  Object.entries(params).forEach(([k, v]) => {
-    if (v !== undefined && v !== null) p = p.set(k, String(v));
-  });
+    let p = new HttpParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== null) p = p.set(k, String(v));
+    });
 
-  return this.http.get<any>(this.base, { params: p });
-}
+    return this.http.get<any>(this.base, { params: p });
+  }
 
-listAll() {
-  return this.listRaw({ limit: 9999 });
-}
-
+  listAll() {
+    return this.listRaw({ limit: 9999 });
+  }
 
   get(id: number): Observable<Product> {
     return this.http.get<Product>(`${this.base}/${id}`);
@@ -72,12 +77,10 @@ listAll() {
     return this.http.delete<void>(`${this.base}/${id}`);
   }
 
- uploadImage(id: number, formData: FormData) {
-  return this.http.post<{ imageUrl: string }>(
-    `${this.base}/${id}/image`,
-    formData
-  );
-}
-
-  
+  uploadImage(id: number, formData: FormData) {
+    return this.http.post<{ imageUrl: string }>(
+      `${this.base}/${id}/image`,
+      formData
+    );
+  }
 }

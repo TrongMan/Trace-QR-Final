@@ -3,10 +3,9 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+
 import { BatchService, Batch, BatchCreatePayload } from '../../../../core/services/batch.service';
 import { ProductService, Product } from '../../../../core/services/product.service';
-import { Observable, map } from 'rxjs';
-
 
 @Component({
   selector: 'app-batch-create-edit',
@@ -32,11 +31,16 @@ export class BatchCreateEditComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    // Khởi tạo form
     this.form = this.fb.group({
       batchCode: ['', Validators.required],
       productId: [null, Validators.required],
       productionDate: ['', Validators.required],
       expiryDate: ['', Validators.required],
+      
+      // [ALABAS UPDATE] Đổi mặc định thành 0 và đơn vị là 'Kg'
+      quantity: [0, [Validators.required, Validators.min(0)]],
+      unit: ['Kg', Validators.required], // <-- Đã sửa 'Mã QR' thành 'Kg'
     });
 
     this.loadProducts();
@@ -51,9 +55,11 @@ export class BatchCreateEditComponent implements OnInit {
 
   loadProducts(): void {
     this.productService.list().subscribe({
-      next: (res) => (this.products = res),
+      next: (res) => {
+        this.products = Array.isArray(res) ? res : [];
+      },
       error: () => {
-        this.error = 'Không tải được danh sách sản phẩm.';
+        console.error('Lỗi tải sản phẩm');
       },
     });
   }
@@ -61,24 +67,39 @@ export class BatchCreateEditComponent implements OnInit {
   loadBatch(): void {
     this.loading = true;
     this.batchService.get(this.id).subscribe({
-      next: (b: Batch) => {
+      next: (b: any) => {
+        // Xử lý ngày tháng an toàn
+        let pDate = '';
+        if (b.productionDate) pDate = String(b.productionDate).split('T')[0];
+
+        let eDate = '';
+        if (b.expiryDate) eDate = String(b.expiryDate).split('T')[0];
+
         this.form.patchValue({
           batchCode: b.batchCode,
-          productId: b.product?.id,
-          productionDate: b.productionDate,
-          expiryDate: b.expiryDate,
+          productId: b.product?.id || b.productId,
+          productionDate: pDate,
+          expiryDate: eDate,
+          
+          // Load dữ liệu cũ lên, nếu không có thì mặc định là Kg
+          quantity: b.quantity || 0,
+          unit: b.unit || 'Kg', 
         });
         this.loading = false;
       },
-      error: () => {
-        this.error = 'Không tải được batch.';
+      error: (err) => {
+        console.error(err);
+        this.error = 'Không tải được thông tin lô hàng.';
         this.loading = false;
       },
     });
   }
 
   submit(): void {
-    if (this.form.invalid) return;
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
 
     this.loading = true;
     this.error = null;
@@ -86,10 +107,12 @@ export class BatchCreateEditComponent implements OnInit {
     const raw = this.form.value;
 
     const payload: BatchCreatePayload = {
-      batchCode: raw.batchCode,
+      batchCode: String(raw.batchCode).trim(),
       productId: Number(raw.productId),
       productionDate: raw.productionDate,
       expiryDate: raw.expiryDate,
+      quantity: Number(raw.quantity),
+      unit: String(raw.unit).trim(),
     };
 
     const req$ = this.isEdit
@@ -102,17 +125,14 @@ export class BatchCreateEditComponent implements OnInit {
         this.router.navigate(['/dashboard/batches']);
       },
       error: (err) => {
-        console.error('Batch save error', err);
+        console.error('Lỗi lưu batch:', err);
         this.loading = false;
-
-        if (err?.status === 401 || err?.status === 403) {
-          this.error = 'Phiên đăng nhập hết hạn hoặc không có quyền.';
-        } else if (err?.error?.message) {
-          this.error = Array.isArray(err.error.message)
-            ? err.error.message.join('; ')
-            : err.error.message;
+        if (err?.error?.message) {
+           this.error = Array.isArray(err.error.message) 
+             ? err.error.message.join(', ') 
+             : err.error.message;
         } else {
-          this.error = 'Lưu batch thất bại.';
+           this.error = 'Đã xảy ra lỗi khi lưu dữ liệu.';
         }
       },
     });

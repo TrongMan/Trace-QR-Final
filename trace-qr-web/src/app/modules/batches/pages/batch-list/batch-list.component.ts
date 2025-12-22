@@ -47,8 +47,9 @@ export class BatchListComponent implements OnInit {
     this.loading = true;
     this.error = null;
 
-    this.batchService.list().subscribe({
+    this.batchService.list({ limit: 1000 }).subscribe({
       next: (res) => {
+        console.log('Số lượng lô hàng API trả về:', res.length);
         this.batches = res;
         this.loading = false;
         this.applyFilterAndPaging();

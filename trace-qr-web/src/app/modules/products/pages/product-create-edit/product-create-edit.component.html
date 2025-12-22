@@ -4,26 +4,62 @@
 <form [formGroup]="form" (ngSubmit)="submit()">
 
   <div class="form-grid">
-    <!-- SKU -->
     <label>
-      <span>Mã SKU</span>
+      <span>Mã SKU <small>*</small></span>
       <input type="text" formControlName="code" placeholder="VD: TOL-200" />
     </label>
 
-    <!-- Name -->
     <label>
-      <span>Tên sản phẩm</span>
+      <span>Tên sản phẩm <small>*</small></span>
       <input type="text" formControlName="name" placeholder="VD: Táo đỏ hữu cơ" />
     </label>
   </div>
 
-  <!-- Description -->
   <label>
-    <span>Mô tả</span>
-    <textarea formControlName="description" placeholder="Nhập mô tả sản phẩm..."></textarea>
+    <span>Mô tả tổng quan</span>
+    <textarea formControlName="description" placeholder="- Xuất xứ: ... &#10;- Đặc điểm: ..."></textarea>
   </label>
 
-  <!-- Image upload -->
+  <div class="form-grid">
+    <label>
+      <span> Nông trại</span>
+      <input type="text" formControlName="producer" placeholder="VD: Nông trại Đà Lạt Farm" />
+    </label>
+    
+    <label>
+      <span>Loại sản phẩm</span>
+      <input type="text" formControlName="category" placeholder="VD: Trái cây" />
+    </label>
+  </div>
+
+
+  <label>
+      <span>Trạng thái kinh doanh</span>
+      <select formControlName="productStatus">
+          <option value="Đang kinh doanh">Đang kinh doanh</option>
+          <option value="Tạm ngưng">Tạm ngưng</option>
+          <option value="Hết hàng">Hết hàng</option>
+          <option value="Ngừng kinh doanh">Ngừng kinh doanh</option>
+      </select>
+  </label>
+
+
+  <div class="form-grid">
+    <label>
+        <span>Chứng nhận chất lượng</span>
+        <input type="text" formControlName="certification" placeholder="VD: VietGAP, GlobalGAP..." />
+    </label>
+    <label>
+        <span>Thành phần</span>
+        <input type="text" formControlName="ingredients" placeholder="VD: 100% Tự nhiên..." />
+    </label>
+  </div>
+
+  <label>
+    <span>Hướng dẫn sử dụng & Bảo quản</span>
+    <textarea formControlName="usage" placeholder="VD: Rửa sạch trước khi ăn, bảo quản ngăn mát..."></textarea>
+  </label>
+  
   <label class="image-field">
     <span>Ảnh sản phẩm</span>
     <input
@@ -33,10 +69,8 @@
     />
   </label>
 
-  <!-- Error -->
   <div *ngIf="error" class="error">{{ error }}</div>
 
-  <!-- Buttons -->
   <div class="actions">
     <button type="submit" [disabled]="loading">
       {{ isEdit ? 'Lưu thay đổi' : 'Tạo sản phẩm' }}

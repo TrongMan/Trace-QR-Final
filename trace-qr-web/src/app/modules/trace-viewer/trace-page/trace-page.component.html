@@ -1,13 +1,8 @@
-
 <app-header *ngIf="isPublic"></app-header>
 
-
-
 <div class="trace-page">
-  <!-- HERO + ILLUSTRATION -->
   <section class="hero">
     <div class="hero-inner">
-      <!-- TEXT -->
       <div class="hero-content">
         <h1>Truy xuất nguồn gốc nông sản</h1>
         <p class="subtitle">
@@ -16,7 +11,6 @@
         </p>
       </div>
 
-      <!-- ILLUSTRATION -->
       <div class="hero-illustration">
         <div class="hero-illustration-card">
           <div class="hero-badge">
@@ -46,7 +40,6 @@
     </div>
   </section>
 
-  <!-- CARD NHẬP MÃ TRUY XUẤT -->
   <section class="trace-input-card">
     <form [formGroup]="f" (ngSubmit)="submit()" class="trace-form">
       <label class="trace-label">
@@ -64,8 +57,6 @@
             {{ loading ? 'Đang truy xuất...' : 'Truy xuất' }}
           </button>
         </div>
-
-
       </label>
 
       <div class="trace-help-row">
@@ -88,109 +79,48 @@
     </form>
   </section>
 
-  <!-- SECTION: LỢI ÍCH TRUY XUẤT VỚI TRACE-QR -->
-<section class="trace-section trace-section-info">
-  <h2 class="trace-section-title">
-    <span class="trace-section-index">01</span>
-    <span class="trace-section-title-text">
-      Vì sao nên truy xuất bằng Trace-QR?
-    </span>
-  </h2>
+  <section class="trace-section trace-section-info">
+    <h2 class="trace-section-title">
+      <span class="trace-section-index">01</span>
+      <span class="trace-section-title-text">
+        Vì sao nên truy xuất bằng Trace-QR?
+      </span>
+    </h2>
 
-  <div class="trace-info-grid">
-    <!-- Card 1 -->
-    <article class="trace-info-card">
-      <header class="trace-info-header">
-        <div class="trace-info-label">
-          Minh bạch nguồn gốc
-        </div>
-      </header>
-      <h3>Thấy rõ hành trình sản phẩm</h3>
-      <p>
-        Mỗi lần truy xuất, bạn thấy được <strong>nông trại, lô hàng, ngày thu hoạch,
-        đóng gói và phân phối</strong> thay vì chỉ vài dòng mô tả trên bao bì.
-      </p>
-    </article>
-
-    <!-- Card 2 -->
-    <article class="trace-info-card">
-      <header class="trace-info-header">
-        <div class="trace-info-label">
-          Bảo vệ người tiêu dùng
-        </div>
-      </header>
-      <h3>Hạn chế mua nhầm hàng kém chất lượng</h3>
-      <p>
-        Nếu mã QR không hợp lệ, thiếu dữ liệu hoặc thông tin mập mờ, đó là
-        <strong>tín hiệu cảnh báo</strong> để bạn cân nhắc trước khi mua.
-      </p>
-    </article>
-
-    <!-- Card 3 -->
-    <article class="trace-info-card">
-      <header class="trace-info-header">
-        <div class="trace-info-label">
-          Ủng hộ nông sản làm thật
-        </div>
-      </header>
-      <h3>Ưu tiên sản phẩm dám minh bạch</h3>
-      <p>
-        Những đơn vị công khai toàn bộ dữ liệu truy xuất sẽ dễ được người dùng tin tưởng
-        hơn, giúp <strong>nông sản sạch có thêm lợi thế</strong> trên thị trường.
-      </p>
-    </article>
-  </div>
-</section>
-
-<!-- SECTION: CÁCH SỬ DỤNG NHANH -->
-<section class="trace-section trace-section-steps">
-  <h2 class="trace-section-title">
-    <span class="trace-section-index">02</span>
-    <span class="trace-section-title-text">
-      Cách sử dụng Trace-QR cho người tiêu dùng
-    </span>
-  </h2>
-
-  <div class="trace-steps-list">
-    <div class="trace-step">
-      <div class="trace-step-bullet">1</div>
-      <div class="trace-step-content">
-        <h3>Tìm mã QR trên bao bì</h3>
+    <div class="trace-info-grid">
+      <article class="trace-info-card">
+        <header class="trace-info-header">
+          <div class="trace-info-label">Minh bạch nguồn gốc</div>
+        </header>
+        <h3>Thấy rõ hành trình sản phẩm</h3>
         <p>
-          Kiểm tra tem, nhãn hoặc mặt sau sản phẩm để tìm
-          <strong>mã QR Trace-QR</strong> được in kèm.
+          Mỗi lần truy xuất, bạn thấy được <strong>nông trại, lô hàng, ngày thu hoạch...</strong> 
+          thay vì chỉ vài dòng mô tả.
         </p>
-      </div>
-    </div>
+      </article>
 
-    <div class="trace-step">
-      <div class="trace-step-bullet">2</div>
-      <div class="trace-step-content">
-        <h3>Quét hoặc nhập mã trên giao diện này</h3>
+      <article class="trace-info-card">
+        <header class="trace-info-header">
+          <div class="trace-info-label">Bảo vệ người tiêu dùng</div>
+        </header>
+        <h3>Hạn chế mua nhầm hàng kém chất lượng</h3>
         <p>
-          Dùng <strong>camera điện thoại</strong> hoặc nhập mã trực tiếp vào ô truy xuất
-          ở phía trên, sau đó bấm <strong>“Truy xuất”</strong>.
+          Nếu mã QR không hợp lệ hoặc thiếu dữ liệu, đó là <strong>tín hiệu cảnh báo</strong>.
         </p>
-      </div>
-    </div>
+      </article>
 
-    <div class="trace-step">
-      <div class="trace-step-bullet">3</div>
-      <div class="trace-step-content">
-        <h3>Đọc thông tin và ra quyết định</h3>
+      <article class="trace-info-card">
+        <header class="trace-info-header">
+          <div class="trace-info-label">Ủng hộ nông sản làm thật</div>
+        </header>
+        <h3>Ưu tiên sản phẩm dám minh bạch</h3>
         <p>
-          Xem kỹ <strong>nơi trồng, quy trình xử lý, lịch sử lô hàng</strong>. Nếu mọi
-          thứ rõ ràng, bạn có thể yên tâm lựa chọn; nếu không, hãy cân nhắc lại.
+          Giúp <strong>nông sản sạch có thêm lợi thế</strong> trên thị trường.
         </p>
-      </div>
+      </article>
     </div>
-  </div>
-</section>
+  </section>
 
-
-  
-
-  <!-- QR SCAN -->
   <section class="qrscan-wrap">
     <button class="qrscan-btn" (click)="toggleScan()">
       {{ isScanning ? 'Dừng camera' : 'Quét QR bằng camera' }}
@@ -204,7 +134,6 @@
     </div>
   </section>
 
-  <!-- LOADING / ERROR -->
   <section class="trace-state">
     <div *ngIf="loading" class="trace-loading-card">
       <div class="spinner"></div>
@@ -216,17 +145,16 @@
     </div>
   </section>
 
-  <!-- KẾT QUẢ -->
   <section
     id="trace-result-block"
     *ngIf="result && !loading && !error"
     class="trace-result"
   >
     <div class="result-layout">
-      <!-- LEFT: PRODUCT HERO -->
-            <!-- LEFT: PRODUCT HERO -->
+      
       <article class="product-card" *ngIf="result.product">
         <div class="product-card-inner">
+          
           <div class="product-image-wrapper" *ngIf="productImageUrl">
             <img
               [src]="productImageUrl"
@@ -244,124 +172,135 @@
               </span>
             </div>
 
-            <!-- Hàng trạng thái + icon nông nghiệp -->
             <div class="product-status-row">
               <div class="agri-icon"></div>
 
               <div class="product-status-pills">
-                <span class="status-pill status-live">
-                  Đang kinh doanh
-                </span>
-
-                <!-- Nếu backend có cờ isOrganic thì dùng, không có thì ẩn -->
-                <span
-                  class="status-pill status-organic"
-                  *ngIf="$any(result.product)?.isOrganic"
-                >
-                  Sản phẩm hữu cơ
-                </span>
-
-                <span
-                  class="status-pill status-trace"
-                  *ngIf="!$any(result.product)?.isOrganic"
-                >
-                  Đã gắn mã truy xuất
+                <span class="status-pill status-trace">
+                  Đã kiểm định
                 </span>
               </div>
             </div>
-
-            <p class="product-pill">
-              Nông sản đã được quản lý và truy xuất trên hệ thống Trace-QR.
-            </p>
 
             <p class="origin" *ngIf="result.product?.origin">
               Xuất xứ: <span>{{ result.product?.origin }}</span>
             </p>
 
-            <div class="product-description" *ngIf="result.product?.description">
-              <div class="product-description-header">
-                <span class="product-description-pill">Thông tin nổi bật</span></div>
-                <p class="product-description-text">
-                  {{ result.product?.description }}
-                </p>
-                <p class="product-description-note">
-                  Thông tin mô tả do đơn vị cung cấp sản phẩm chịu trách nhiệm.
-                 </p>
+            <div class="product-deep-info">
+                <div class="deep-info-header">Thông tin chi tiết</div>
+                
+                <div class="deep-info-item" *ngIf="result.product?.description">
+                    <span class="deep-label">Mô tả sản phẩm:</span>
+                    <div class="deep-text formatted-text">{{ result.product?.description }}</div>
                 </div>
 
-            <!-- Thông tin nhanh -->
+                <div class="deep-info-item" *ngIf="result.product?.certification">
+                    <span class="deep-label">Chứng nhận chất lượng:</span>
+                    <p class="deep-text highlight-text">{{ result.product?.certification }}</p>
+                </div>
+
+                 <div class="deep-info-item" *ngIf="result.product?.ingredients">
+                    <span class="deep-label">Thành phần:</span>
+                    <p class="deep-text highlight-text">{{ result.product?.ingredients }}</p>
+                </div>
+
+                <div class="deep-info-item" *ngIf="result.product?.usage">
+                    <span class="deep-label">Hướng dẫn sử dụng & Bảo quản:</span>
+                    <p class="deep-text highlight-text">{{ result.product?.usage }}</p>
+                </div>
+
+                <p class="deep-note">
+                   * Thông tin được cung cấp và chịu trách nhiệm bởi đơn vị sản xuất.
+                </p>
+            </div>
             <div class="product-quick-info">
+              
               <div class="quick-item">
                 <span class="quick-label">Nhà sản xuất</span>
                 <span class="quick-value">
-                  {{
-                    $any(result.product)?.producer
-                    || $any(result.product)?.farmName
-                    || $any(result.product)?.owner?.fullName
-                    || 'Đang cập nhật'
-                  }}
-
+                  {{ result.product?.producer || $any(result.product)?.owner?.fullName || 'Đang cập nhật' }}
                 </span>
               </div>
 
               <div class="quick-item">
                 <span class="quick-label">Loại sản phẩm</span>
                 <span class="quick-value">
-                  {{ $any(result.product )?.category || 'Nông sản' }}
+                  {{ result.product?.category || 'Nông sản' }}
                 </span>
               </div>
 
               <div class="quick-item">
                 <span class="quick-label">Trạng thái</span>
                 <span class="quick-value quick-value-status">
-                  Đang kinh doanh
+                  {{ result.product?.productStatus || 'Đang kinh doanh' }}
                 </span>
               </div>
+
             </div>
-          </div>
-        </div>
-      </article>
+          </div> </div> </article>
+
+      <div class="qr-card branded-qr" *ngIf="result?.code">
+
+  <!-- BADGE XÁC THỰC -->
+  <div class="qr-badge">
+    <span class="qr-badge-dot"></span>
+    MÃ SẢN PHẨM ĐÃ ĐƯỢC XÁC THỰC
+  </div>
+
+  <!-- QR + LOGO -->
+  <div class="qr-wrapper">
+    <qrcode
+      [qrdata]="result.code"
+      [width]="200"
+      [errorCorrectionLevel]="'H'">
+    </qrcode>
+
+    <!-- LOGO THƯƠNG HIỆU -->
+    <img
+ src="assets/logo.jpg" 
+  alt="Trace-QR"
+  class="qr-logo"
+/>
+
+  </div>
+
+  <!-- MÔ TẢ -->
+  <p class="qr-desc">
+    Quét mã để xác minh nguồn gốc & hành trình sản phẩm
+  </p>
+
+  <!-- MÃ QR -->
+  <p class="qr-text">
+    Mã: <strong>{{ result.code }}</strong>
+  </p>
+
+</div>
 
 
-      <!-- QR CODE CARD -->
-      <div class="qr-card" *ngIf="result?.code">
-        <h3>Mã QR của sản phẩm</h3>
-        <p class="qr-caption">
-          Dùng mã này để truy xuất hành trình sản phẩm mọi lúc, mọi nơi.
-        </p>
-
-        <qrcode
-          [qrdata]="result.code"
-          [width]="180"
-          [errorCorrectionLevel]="'M'"
-        ></qrcode>
-
-        <p class="qr-text">
-          Mã: <strong>{{ result.code }}</strong>
-        </p>
-        <p class="qr-hint">
-          Bạn có thể lưu hoặc quét lại mã này để truy xuất nhanh trong lần sau.
-        </p>
-      </div>
-
-      <!-- RIGHT COLUMN: DETAIL -->
       <div class="detail-column">
-        <!-- BATCHES -->
-        <section
-          class="trace-section-card"
-          *ngIf="result.batches?.length"
-        >
+        
+        <section class="trace-section-card" *ngIf="result.batches?.length">
           <h3>Lô sản xuất</h3>
+          <div class="active-batch-info" *ngIf="activeBatchCode">
+            <strong>Lô đang truy xuất theo QR:</strong>
+            <span class="active-batch-code">{{ activeBatchCode }}</span>
+          </div>
+
 
           <div
-            class="batch-item"
-            *ngFor="let b of result.batches; let i = index"
-          >
+          class="batch-item"
+          *ngFor="let b of result.batches; let i = index"
+          [class.active-batch]="(b.code || b.batchCode) === activeBatchCode">
             <div class="batch-header">
               <span class="batch-label">Lô #{{ i + 1 }}</span>
               <span class="batch-code" *ngIf="b.code || b.batchCode">
                 Mã lô: {{ b.code || b.batchCode }}
               </span>
+              <span
+              class="batch-badge"
+              *ngIf="(b.code || b.batchCode) === activeBatchCode">
+            Lô của sản phẩm đang quét
+          </span>
             </div>
 
             <div class="batch-meta">
@@ -378,26 +317,23 @@
                   {{ b.expiryDate | date: 'dd/MM/yyyy' }}
                 </span>
               </div>
+
+              <div class="meta-item" *ngIf="b.quantity">
+                <span class="meta-label">Tổng sản lượng lô hàng</span>
+                <span class="meta-value highlight-qty">
+                    {{ b.quantity | number }} {{ b.unit || 'Kg' }}
+                </span>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- STEPS -->
-                <!-- STEPS -->
-        <section
-          class="trace-section-card"
-          *ngIf="result.steps?.length"
-        >
+        <section class="trace-section-card" *ngIf="result.steps?.length">
           <h3>Dòng thời gian sản xuất</h3>
 
-
           <div class="timeline">
-            <div
-              class="timeline-item"
-              *ngFor="let s of result.steps; let idx = index"
-            >
+            <div class="timeline-item" *ngFor="let s of result.steps; let idx = index">
               <div class="timeline-dot"></div>
-
               <div class="timeline-content">
                 <div class="timeline-header">
                   <span class="step-order">Bước {{ idx + 1 }}</span>
@@ -407,19 +343,11 @@
                 </div>
 
                 <div class="timeline-body">
-                  <p>
-                    {{ s.description || s.note || 'Không có mô tả chi tiết.' }}
-                  </p>
-
+                  <p>{{ s.description || s.note || 'Không có mô tả chi tiết.' }}</p>
                   <div class="timeline-meta">
                     <span *ngIf="s.performedAt || s.createdAt">
-                      Thời gian:
-                      {{
-                        (s.performedAt || s.createdAt)
-                          | date: 'dd/MM/yyyy HH:mm'
-                      }}
+                      Thời gian: {{ (s.performedAt || s.createdAt) | date: 'dd/MM/yyyy HH:mm' }}
                     </span>
-
                     <span *ngIf="s.location">
                       Địa điểm: {{ s.location }}
                     </span>
@@ -430,20 +358,14 @@
           </div>
         </section>
 
-        <!-- SCAN HISTORY -->
-        <section
-          class="trace-section-card"
-          *ngIf="result.scans?.length"
-        >
+        <section class="trace-section-card" *ngIf="result.scans?.length">
           <h3>Lịch sử quét QR</h3>
-
           <div class="scan-list">
             <div class="scan-row header">
               <span>Thời gian</span>
-              <span>Vị trí / Khu vực</span>
-              <span>Thiết bị / Nguồn</span>
+              <span>Vị trí</span>
+              <span>Thiết bị</span>
             </div>
-
             <div class="scan-row" *ngFor="let s of result.scans">
               <span>{{ s.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
               <span>{{ s.location || 'Không rõ' }}</span>

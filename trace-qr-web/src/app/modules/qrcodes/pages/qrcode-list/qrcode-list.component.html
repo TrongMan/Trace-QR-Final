@@ -1,4 +1,3 @@
-<!-- src/app/modules/qrcodes/pages/qrcode-list/qrcode-list.component.html -->
 <div class="page-wrapper">
   <div class="page-header">
     <h2 class="page-title">Quản lý mã QR</h2>
@@ -8,25 +7,20 @@
     </button>
   </div>
 
-  <!-- Thanh search -->
   <div class="list-toolbar">
     <input
       class="search-input"
       type="text"
       [value]="search"
-      (input)="onSearch($event.target.value)"
-      placeholder="Tìm theo mã QR hoặc mã lô (batch)"
+      (input)="onSearch($any($event.target).value)"
+      placeholder="Tìm theo mã QR, tên sản phẩm hoặc mã lô..."
     />
 
-    <span
-      class="toolbar-info"
-      *ngIf="!loading && !error"
-    >
-      Tổng {{ filtered.length || items.length }} mã QR
+    <span class="toolbar-info" *ngIf="!loading && !error">
+      Tổng {{ totalItems }} mã QR
     </span>
   </div>
 
-  <!-- Trạng thái -->
   <p *ngIf="loading" class="status-text">
     Đang tải danh sách QR...
   </p>
@@ -35,62 +29,68 @@
     {{ error }}
   </p>
 
-  <!-- Bảng dữ liệu -->
-  <table
-  *ngIf="!loading && !error && paged.length"
-  class="data-table"
->
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>QR Code</th>
-      <th>Mã lô </th>
-      <th>Ngày tạo</th>
-      <th style="width: 120px">Thao tác</th>
-    </tr>
-  </thead>
+  <table *ngIf="!loading && !error && items.length" class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>QR Code</th>
+        <th>Sản phẩm</th>
+        <th>Mã lô</th>
+        <th>Ngày tạo</th>
+        <th style="width: 120px">Thao tác</th>
+      </tr>
+    </thead>
 
-  <tbody>
-    <tr *ngFor="let q of paged; trackBy: trackById">
-      <td>{{ q.id }}</td>
-      <td>{{ q.code }}</td>
-      <td>{{ q.batchId ?? '-' }}</td>
-      <td>{{ q.createdAt | date: 'yyyy-MM-dd HH:mm' }}</td>
-      <td class="actions-cell">
-        <button
-          type="button"
-          class="btn btn-open"
-          (click)="openTrace(q)"
-        >
-          Truy xuất
-        </button>
-      </td>
-    </tr>
-  </tbody>
-</table>
+    <tbody>
+      <tr *ngFor="let q of items; trackBy: trackById">
+        <td>{{ q.id }}</td>
+        
+        <td>
+            <span style="font-family: monospace; font-weight: 600; color: #4ade80;">
+                {{ q.code }}
+            </span>
+        </td>
 
+        <td>
+            <span *ngIf="q.product">{{ q.product.name }}</span>
+            <span *ngIf="!q.product" style="color: #64748b;">-</span>
+        </td>
 
-  <!-- Không có dữ liệu / không khớp search -->
-  <p
-    *ngIf="!loading && !error && !paged.length"
-    class="muted-text"
-  >
+        <td>
+            <span *ngIf="q.batch" style="background: #1e293b; padding: 2px 6px; border-radius: 4px; font-size: 0.85em;">
+                {{ q.batch.batchCode }}
+            </span>
+            <span *ngIf="!q.batch" style="color: #64748b;">-</span>
+        </td>
+
+        <td>{{ q.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+        
+        <td class="actions-cell">
+          <button
+            type="button"
+            class="btn btn-open"
+            (click)="openTrace(q)"
+          >
+            Truy xuất
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && !error && !items.length" class="muted-text">
     {{
-      (filtered.length === 0 && (search || '').trim())
+      (totalItems === 0 && (search || '').trim())
         ? 'Không có mã QR nào phù hợp với từ khoá tìm kiếm.'
         : 'Chưa có mã QR nào.'
     }}
   </p>
 
-  <!-- Pagination -->
-  <div
-    class="pagination-bar"
-    *ngIf="!loading && !error && totalPages > 1"
-  >
+  <div class="pagination-bar" *ngIf="!loading && !error && totalPages > 1">
     <div class="pagination-left">
       Trang {{ page }} / {{ totalPages }}
       · Đang hiển thị
-      {{ paged.length }} / {{ filtered.length || items.length }} mã QR
+      {{ items.length }} / {{ totalItems }} mã QR
     </div>
 
     <div class="pagination-right">
@@ -122,10 +122,9 @@
         ›
       </button>
     </div>
-
-    <p *ngIf="success" class="success-message">
-  {{ success }}
-</p>
-
   </div>
+  
+  <p *ngIf="success" class="success-message">
+      {{ success }}
+  </p>
 </div>

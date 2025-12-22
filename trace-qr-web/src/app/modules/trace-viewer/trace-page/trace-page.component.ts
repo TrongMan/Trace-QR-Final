@@ -15,9 +15,7 @@ import {
 import { QRCodeModule } from 'angularx-qrcode';
 import { AuthService } from '../../../core/services/auth.service';
 import { Me } from '../../../core/models/auth.models';
-
-import {HeaderComponent } from '../../../shared/layout/header/header.component';
-
+import { HeaderComponent } from '../../../shared/layout/header/header.component';
 
 // QR scan lib
 import { Html5Qrcode } from 'html5-qrcode';
@@ -49,13 +47,15 @@ export class TracePageComponent implements OnInit, OnDestroy {
   scanError = '';
   lastScannedCode: string | null = null;
   private qrScanner: any = null;
+  activeBatchCode: string | null = null;
+
 
   constructor(
     private readonly fb: FormBuilder,
     private readonly trace: TraceService,
     private readonly route: ActivatedRoute,
     private readonly router: Router,
-    private readonly auth: AuthService,
+    private readonly auth: AuthService
   ) {
     this.f = this.fb.group({
       code: ['', [Validators.required, Validators.minLength(3)]],
@@ -64,10 +64,9 @@ export class TracePageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     // đang ở /trace hay không
-      const rootSegment = this.route.snapshot.pathFromRoot[1];
-  const rootPath = rootSegment?.routeConfig?.path;
-  this.isPublic = rootPath === 'trace';
-
+    const rootSegment = this.route.snapshot.pathFromRoot[1];
+    const rootPath = rootSegment?.routeConfig?.path;
+    this.isPublic = rootPath === 'trace';
 
     // trạng thái login + email ban đầu
     this.isLoggedIn = this.auth.isLoggedIn();
@@ -96,6 +95,12 @@ export class TracePageComponent implements OnInit, OnDestroy {
     // Auto-read ?code=...
     this.route.queryParamMap.subscribe((params) => {
       const code = params.get('code');
+      const batch = params.get('batch');
+
+      if (batch) {
+    this.activeBatchCode = batch.trim();
+  }
+
       if (code && code.trim()) {
         const trimmed = code.trim();
         this.f.patchValue({ code: trimmed });
@@ -139,7 +144,7 @@ export class TracePageComponent implements OnInit, OnDestroy {
   }
 
   logout(): void {
-    this.auth.logout();            // giữ đúng hàm logout FE của ngài
+    this.auth.logout();
     this.isLoggedIn = false;
     this.userEmail = null;
     this.me = null;
@@ -165,9 +170,12 @@ export class TracePageComponent implements OnInit, OnDestroy {
     this.loading = true;
     this.error = '';
     this.result = null;
+    this.activeBatchCode
 
     this.trace.traceByCode(code).subscribe({
       next: (res) => {
+        // --- LOGIC GỐC (Đã xóa Mock Data) ---
+        this.activeBatchCode = res.activeBatchCode || null;
         // gom steps từ batches
         const steps: TraceStep[] = (res.batches ?? []).flatMap(
           (b) => b.steps ?? [],
@@ -194,6 +202,7 @@ export class TracePageComponent implements OnInit, OnDestroy {
         this.error =
           err?.error?.message || 'Không tìm thấy thông tin truy xuất.';
         this.result = null;
+        console.error('Lỗi API Trace:', err); // Log lỗi ra F12 để kiểm tra
       },
     });
   }
@@ -238,7 +247,7 @@ export class TracePageComponent implements OnInit, OnDestroy {
         },
         (_: unknown) => {
           // ignore decode error per frame
-        },
+        }
       );
 
       console.log('[QR] startScan started.');

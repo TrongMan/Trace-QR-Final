@@ -22,7 +22,7 @@ export class ProductListComponent implements OnInit {
   // pagination state
   search = '';
   page = 1;
-  pageSize = 10;
+  pageSize = 8;
   totalPages = 1;
 
   constructor(

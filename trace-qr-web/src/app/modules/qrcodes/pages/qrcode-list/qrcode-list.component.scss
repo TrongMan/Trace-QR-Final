@@ -240,3 +240,54 @@
   border-left: 3px solid #7ad63f;
   border-radius: 4px;
 }
+
+// ... (Giữ nguyên các phần cũ)
+
+.actions-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px; // Khoảng cách giữa nút Xem và nút Xóa
+}
+
+.btn-icon {
+  background: white;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  
+  &:hover { 
+      background: #f1f5f9; 
+      color: #0f172a;
+      border-color: #cbd5e1;
+  }
+
+  // Style riêng cho nút Xóa (Màu đỏ)
+  &.btn-delete {
+      color: #ef4444; // Đỏ
+      &:hover {
+          background: #fef2f2;
+          border-color: #ef4444;
+      }
+  }
+}
+
+.success-box {
+    background: #dcfce7;
+    color: #166534;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #bbf7d0;
+}
+
+// ... (Các phần khác giữ nguyên)

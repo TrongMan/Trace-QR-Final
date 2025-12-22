@@ -153,3 +153,39 @@ button[type='submit']:hover:not(:disabled) {
     background: #111827;
   }
 }
+
+
+
+
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #e5e7eb;            /* Màu chữ sáng */
+  background-color:#14171c; /* Màu nền tối (khớp với input) */
+  border: 1px solid #334155; /* Viền xám xanh */
+  border-radius: 8px;        /* Bo góc mềm mại */
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  /* Thêm mũi tên chỉ xuống đẹp hơn (Icon SVG encoded) */
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3F%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 40px; /* Chừa chỗ cho mũi tên */
+}
+
+/* Hiệu ứng khi click vào */
+select:focus {
+  border-color: #22c55e; /* Viền xanh lá khi focus */
+}
+
+/* Style cho các lựa chọn bên trong */
+option {
+  color: #e5e7eb;
+  padding: 12px;
+}

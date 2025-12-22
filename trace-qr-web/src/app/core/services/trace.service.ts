@@ -38,6 +38,11 @@ export interface TraceBatch {
   productionDate: string | null;
   expiryDate: string | null;
   steps: TraceStep[];
+
+  
+
+  quantity?: number | null;
+  unit?: string | null;
 }
 
 export interface TraceScanLog {
@@ -54,6 +59,15 @@ export interface TraceProduct {
   description: string | null;
 
   origin?: string | null;
+
+  certification?: string | null;
+  usage?: string | null;
+  ingredients?: string | null;
+  producer?: string | null;      // Nhà sản xuất
+  category?: string | null;      // Loại sản phẩm
+  productStatus?: string | null; // Trạng thái
+
+  owner?: any;
 }
 
 export interface TraceResponse {
@@ -69,6 +83,8 @@ export interface TraceResponse {
   
   steps?: TraceStep[];
   scans?: any[];
+
+  activeBatchCode?: string;
 }
 
 

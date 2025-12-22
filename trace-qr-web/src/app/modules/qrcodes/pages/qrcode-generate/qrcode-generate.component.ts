@@ -1,14 +1,12 @@
 // src/app/modules/qrcodes/pages/qrcode-generate/qrcode-generate.component.ts
 import { Component, OnInit } from '@angular/core';
-import {FormBuilder, FormGroup,Validators,ReactiveFormsModule,} from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 
-// src/app/modules/qrcodes/pages/qrcode-generate/qrcode-generate.component.ts
 import { QRCodeService, QRCodeItem } from '../../../../core/services/qrcode.service';
 import { ProductService } from '../../../../core/services/product.service';
 import { BatchService } from '../../../../core/services/batch.service';
-
 
 @Component({
   selector: 'app-qrcode-generate',
@@ -37,12 +35,23 @@ export class QRCodeGenerateComponent implements OnInit {
   ngOnInit(): void {
     this.form = this.fb.group({
       productId: [null, Validators.required],
-      batchId: [null],
+      batchId: [null], // Lô hàng (Optional)
       quantity: [1, [Validators.required, Validators.min(1)]],
     });
 
     this.loadProducts();
-    this.loadBatches();
+
+    // [ALABAS LOGIC] Lắng nghe sự thay đổi của Dropdown Sản phẩm
+    this.form.get('productId')?.valueChanges.subscribe((pid) => {
+      // 1. Reset danh sách lô và giá trị ô Lô đang chọn
+      this.batches = [];
+      this.form.get('batchId')?.setValue(null);
+
+      // 2. Nếu có ID sản phẩm -> Gọi API lấy lô của sản phẩm đó
+      if (pid) {
+        this.loadBatches(pid);
+      }
+    });
   }
 
   loadProducts(): void {
@@ -52,9 +61,14 @@ export class QRCodeGenerateComponent implements OnInit {
     });
   }
 
-  loadBatches(): void {
-    this.batchService.list().subscribe({
-      next: (res: any) => (this.batches = res),
+  // [ALABAS UPDATE] Hàm load lô nhận vào productId
+  loadBatches(productId: number): void {
+    // Gọi API list với tham số productId để lọc
+    this.batchService.list({ productId }).subscribe({
+      next: (res: any) => {
+        // Handle trường hợp API trả về mảng hoặc object { items: [] }
+        this.batches = Array.isArray(res) ? res : (res.items || []);
+      },
       error: () => (this.batches = []),
     });
   }

@@ -2,9 +2,8 @@
 <h2 *ngIf="isEdit">Điều chỉnh lô hàng #{{ id }}</h2>
 
 <form [formGroup]="form" (ngSubmit)="submit()">
-  <!-- Hàng 1: Batch code + Product -->
+  
   <div class="form-grid">
-    <!-- Batch Code -->
     <label>
       <span>Mã lô (Batch code)</span>
       <input
@@ -14,7 +13,6 @@
       />
     </label>
 
-    <!-- Product -->
     <label>
       <span>Sản phẩm</span>
       <select formControlName="productId">
@@ -24,9 +22,22 @@
         </option>
       </select>
     </label>
+  </div> 
+  <div class="form-grid">
+    <label>
+      <span>Sản lượng / Trọng lượng lô hàng</span>
+      <input type="number" formControlName="quantity" placeholder="VD: 1000" min="0" />
+      <small style="color: #6b7280; font-size: 0.8rem;">
+        Nhập tổng trọng lượng thu hoạch của lô này.
+      </small>
+    </label>
+    
+    <label>
+       <span>Đơn vị tính</span>
+       <input type="text" formControlName="unit" placeholder="VD: Kg, Tấn, Tạ..." />
+    </label>
   </div>
 
-  <!-- Hàng 2: Ngày sản xuất + Hạn sử dụng -->
   <div class="form-grid">
     <label>
       <span>Ngày sản xuất</span>
@@ -39,12 +50,8 @@
     </label>
   </div>
 
- 
-
-  <!-- Error -->
   <div *ngIf="error" class="error">{{ error }}</div>
 
-  <!-- Buttons -->
   <div class="actions">
     <button type="submit" [disabled]="loading">
       {{ isEdit ? 'Lưu thay đổi' : 'Tạo lô hàng' }}

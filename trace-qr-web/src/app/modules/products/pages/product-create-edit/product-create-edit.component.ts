@@ -31,6 +31,12 @@ export class ProductCreateEditComponent implements OnInit {
       code: ['', Validators.required],
       name: ['', Validators.required],
       description: [''],
+      certification: [''], // Chứng nhận
+      usage: [''],         // Hướng dẫn sử dụng
+      ingredients: [''], 
+      producer: [''],
+      category: [''],
+      productStatus: ['Đang kinh doanh'],
     });
 
     const idParam = this.route.snapshot.paramMap.get('id');
@@ -44,11 +50,17 @@ export class ProductCreateEditComponent implements OnInit {
   load(): void {
     this.loading = true;
     this.productService.get(this.id).subscribe({
-      next: (p: Product) => {
+      next: (p: any) => {
         this.form.patchValue({
           code: p.sku,
           name: p.name,
           description: p.description || '',
+          certification: p.certification || '',
+          usage: p.usage || '',
+          ingredients: p.ingredients || '',
+          producer: p.producer || '',
+          category: p.category || '',
+          productStatus: p.productStatus || 'Đang kinh doanh',
         });
         this.loading = false;
       },
@@ -69,10 +81,18 @@ export class ProductCreateEditComponent implements OnInit {
   this.error = null;
 
   const val = this.form.value;
+
+
   const payload = {
     sku: val.code,
     name: val.name,
     description: val.description || '',
+    certification: val.certification || '',
+      usage: val.usage || '',
+      ingredients: val.ingredients || '',
+      producer: val.producer || '',
+          category: val.category || '',
+          productStatus: val.productStatus || '',
   };
 
   const req$ = this.isEdit
